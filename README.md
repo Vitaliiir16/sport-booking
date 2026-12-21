@@ -85,7 +85,7 @@ docker compose up --build
 - API documentation (Swagger): http://localhost:3000/api/docs
 - Health checks: `/api/health` and `/api/ready`
 
-Database migrations are applied automatically when the backend starts, and PostgreSQL data is kept in the `pgdata` Docker volume. Optional settings can be overridden by copying `.env.example` to `.env`; the defaults work without it. If port 3000 is already in use on your machine, set `WEB_PORT` (for example `WEB_PORT=3100`) in `.env` or in the shell, and open the application and API documentation on that port instead.
+Database migrations are applied automatically when the backend starts, and PostgreSQL data is kept in the `pgdata` Docker volume. Optional settings can be overridden by copying `.env.example` to `.env`; the defaults work without it.
 
 The seed also adds a demo catalogue (three centres, halls, trainers, sections and schedule slots for the next 14 days). It runs on every start and does not create duplicates.
 
@@ -118,17 +118,6 @@ All five patterns are implemented:
 | Adapter | Convert the simulated payment processor API to the application's payment interface. | `backend/src/payments/adapters/` |
 | Facade | Coordinate a single checkout operation through the domain services. | `backend/src/bookings/checkout/checkout.facade.ts` |
 
-## Known limitations
-
-The application was checked by an independent test pass (226 scenarios; no critical or major defects). A few minor defects are accepted for this coursework and are not fixed:
-
-- Double-clicking Book, Pay or Announce can show a false error message or leave an extra declined payment row; data stays consistent.
-- After signing out and in as another user, the browser may open the previous page of the previous account (no foreign data is shown).
-- A confirmed booking cannot be cancelled by anyone, including administrators.
-- The pending-booking list shows the slot price, not the price for the customer's card; the card price appears at checkout.
-- Very unusual input (NUL characters, extremely deep JSON) is answered with 500 instead of 400; nothing is stored.
-- Rate limits are kept in memory and reset when the backend restarts.
-- Only Chrome was tested; there is no automated test suite in the repository.
 
 ## Architecture
 
